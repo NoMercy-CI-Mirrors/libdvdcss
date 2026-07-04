@@ -228,7 +228,14 @@ static int set_cache_directory( dvdcss_t dvdcss )
         if (SHGetFolderPathA (NULL, CSIDL_APPDATA | CSIDL_FLAG_CREATE,
                               NULL, SHGFP_TYPE_CURRENT, psz_home ) == S_OK)
         {
-            snprintf( dvdcss->psz_cachefile, PATH_MAX, "%s\\dvdcss", psz_home );
+            if( strlen( psz_home ) + sizeof( "\\dvdcss" ) > PATH_MAX )
+            {
+                print_error( dvdcss, "cache directory name is too long" );
+                return -1;
+            }
+
+            snprintf( dvdcss->psz_cachefile, PATH_MAX, "%s\\dvdcss",
+                      psz_home );
             dvdcss->psz_cachefile[PATH_MAX - 1] = '\0';
             psz_cache = dvdcss->psz_cachefile;
         }
@@ -462,15 +469,31 @@ static void create_cache_subdir( dvdcss_t dvdcss )
 
     /* We have a disc name or ID, we can create the cache subdirectory. */
     i = strlen( dvdcss->psz_cachefile );
-    i += sprintf( dvdcss->psz_cachefile + i, "/%s-%s-%s",
-                  psz_title, psz_serial, psz_key );
+    i_ret = snprintf( dvdcss->psz_cachefile + i, PATH_MAX - i,
+                      "/%.*s-%.*s-%.*s",
+                      DISC_TITLE_LENGTH, psz_title,
+                      MANUFACTURING_DATE_LENGTH, psz_serial,
+                      STRING_KEY_SIZE, psz_key );
+    if( i_ret < 0 || i_ret >= PATH_MAX - i )
+    {
+        print_error( dvdcss, "cache subdirectory name is too long" );
+        goto error;
+    }
+    i += i_ret;
+
     i_ret = exists_or_mkdir( dvdcss->psz_cachefile, 0755 );
     if( i_ret < 0 && errno != EEXIST )
     {
         print_error( dvdcss, "failed creating cache subdirectory" );
         goto error;
     }
-    i += sprintf( dvdcss->psz_cachefile + i, "/");
+    i_ret = snprintf( dvdcss->psz_cachefile + i, PATH_MAX - i, "/" );
+    if( i_ret < 0 || i_ret >= PATH_MAX - i )
+    {
+        print_error( dvdcss, "cache subdirectory name is too long" );
+        goto error;
+    }
+    i += i_ret;
 
     /* Pointer to the filename we will use. */
     dvdcss->psz_block = dvdcss->psz_cachefile + i;

@@ -657,13 +657,25 @@ static int libc_read ( dvdcss_t dvdcss, void *p_buffer, int i_blocks )
     off_t i_size, i_ret, i_ret_blocks;
 
     i_size = (off_t)i_blocks * (off_t)DVDCSS_BLOCK_SIZE;
-    i_ret = read( dvdcss->i_fd, p_buffer, i_size );
 
-    if( i_ret < 0 )
+    for( i_ret = 0; i_ret < i_size; )
     {
-        print_error( dvdcss, "read error" );
-        dvdcss->i_pos = -1;
-        return i_ret;
+        off_t i_read = read( dvdcss->i_fd, (char *)p_buffer + i_ret,
+                             i_size - i_ret );
+
+        if( i_read < 0 && i_ret < DVDCSS_BLOCK_SIZE )
+        {
+            print_error( dvdcss, "read error" );
+            dvdcss->i_pos = -1;
+            return i_read;
+        }
+
+        /* End of file, or an error after some blocks were read: let the
+         * partial read handling below return what we have. */
+        if( i_read <= 0 )
+            break;
+
+        i_ret += i_read;
     }
 
     i_ret_blocks = i_ret / DVDCSS_BLOCK_SIZE;

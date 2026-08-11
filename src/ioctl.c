@@ -237,7 +237,11 @@ int ioctl_ReadCopyright( int i_fd, int i_layer, int *pi_copyright )
     *pi_copyright = p_buffer[ 4 ];
 
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)i_layer;
+    (void)pi_copyright;
+    i_ret = -1;
 
 #endif
     return i_ret;
@@ -367,7 +371,11 @@ int ioctl_ReadDiscKey( int i_fd, const int *pi_agid, uint8_t *p_key )
     memcpy( p_key, p_buffer + 4, DVD_DISCKEY_SIZE );
 
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)pi_agid;
+    (void)p_key;
+    i_ret = -1;
 
 #endif
     return i_ret;
@@ -499,7 +507,12 @@ int ioctl_ReadTitleKey( int i_fd, const int *pi_agid, int i_pos, uint8_t *p_key 
     memcpy( p_key, p_buffer + 5, DVD_KEY_SIZE );
 
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)pi_agid;
+    (void)i_pos;
+    (void)p_key;
+    i_ret = -1;
 
 #endif
 
@@ -598,7 +611,10 @@ int ioctl_ReportAgid( int i_fd, int *pi_agid )
     *pi_agid = p_buffer[ 7 ] >> 6;
 
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)pi_agid;
+    i_ret = -1;
 
 #endif
     return i_ret;
@@ -708,7 +724,11 @@ int ioctl_ReportChallenge( int i_fd, const int *pi_agid, uint8_t *p_challenge )
     memcpy( p_challenge, p_buffer + 4, DVD_CHALLENGE_SIZE );
 
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)pi_agid;
+    (void)p_challenge;
+    i_ret = -1;
 
 #endif
     return i_ret;
@@ -820,7 +840,10 @@ int ioctl_ReportASF( int i_fd, int *pi_asf )
     *pi_asf = p_buffer[ 7 ] & 1;
 
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)pi_asf;
+    i_ret = -1;
 
 #endif
     return i_ret;
@@ -925,7 +948,11 @@ int ioctl_ReportKey1( int i_fd, const int *pi_agid, uint8_t *p_key )
     memcpy( p_key, p_buffer + 4, DVD_KEY_SIZE );
 
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)pi_agid;
+    (void)p_key;
+    i_ret = -1;
 
 #endif
     return i_ret;
@@ -1010,7 +1037,10 @@ int ioctl_InvalidateAgid( int i_fd, int *pi_agid )
                         &sdc, sizeof(sdc), &ulParamLen,
                         NULL, 0, &ulDataLen);
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)pi_agid;
+    i_ret = -1;
 
 #endif
     return i_ret;
@@ -1147,7 +1177,11 @@ int ioctl_ReadCPRMMediaId(int i_fd,int *p_agid, uint8_t *p_data_buffer)
         memcpy( p_data_buffer, p_buffer + 4, CPRM_MEDIA_ID_SIZE );
 
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)p_agid;
+    (void)p_data_buffer;
+    i_ret = -1;
 
 #endif
     return i_ret;
@@ -1326,7 +1360,13 @@ int ioctl_ReadCPRMMKBPack(int i_fd, int *p_agid, int mkb_pack, uint8_t *p_mkb_pa
     free( p_buffer );
 
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)p_agid;
+    (void)mkb_pack;
+    (void)p_mkb_pack;
+    (void)p_total_packs;
+    i_ret = -1;
 
 #endif
     return i_ret;
@@ -1438,7 +1478,11 @@ int ioctl_SendChallenge( int i_fd, const int *pi_agid, const uint8_t *p_challeng
                          p_buffer, sizeof(p_buffer), &ulDataLen );
 
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)pi_agid;
+    (void)p_challenge;
+    i_ret = -1;
 
 #endif
     return i_ret;
@@ -1549,7 +1593,11 @@ int ioctl_SendKey2( int i_fd, const int *pi_agid, const uint8_t *p_key )
                          p_buffer, sizeof(p_buffer), &ulDataLen );
 
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)pi_agid;
+    (void)p_key;
+    i_ret = -1;
 
 #endif
     return i_ret;
@@ -1678,7 +1726,12 @@ int ioctl_ReportRPC( int i_fd, int *p_type, int *p_mask, int *p_scheme )
     *p_scheme = p_buffer[ 6 ];
 
 #else
-#   error "DVD ioctls are unavailable on this system"
+    /* No DVD ioctls on this platform. */
+    (void)i_fd;
+    (void)p_type;
+    (void)p_mask;
+    (void)p_scheme;
+    i_ret = -1;
 
 #endif
     return i_ret;

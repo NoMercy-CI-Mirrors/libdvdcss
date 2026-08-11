@@ -106,7 +106,9 @@ int dvdcss_use_ioctls( dvdcss_t dvdcss )
     if( dvdcss->p_stream )
         return 0;
 
-#if defined( _WIN32 )
+#if defined( DVDCSS_NO_IOCTLS )
+    return 0;
+#elif defined( _WIN32 )
     if( dvdcss->b_file )
     {
         return 0;

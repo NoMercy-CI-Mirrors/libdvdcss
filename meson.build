@@ -104,7 +104,9 @@ endforeach
 if host_machine.system() == 'windows'\
    and cc.has_header('winioctl.h', args: test_args)
    # Windows is supported as long as winioctl.h is found
-elif host_machine.system() == 'darwin'
+elif host_machine.system() == 'darwin' \
+     and cc.has_header('IOKit/storage/IODVDMediaBSDClient.h', args: test_args)
+    # iOS and tvOS also report as darwin but ship no DVD IOKit headers
     add_project_arguments(cc.get_supported_arguments('-no-cpp-precomp'), language: 'c')
     cdata.set('DARWIN_DVD_IOCTL', 1)
     extra_dependencies += dependency('appleframeworks', modules: ['CoreFoundation', 'IOKit'])
@@ -133,7 +135,8 @@ elif cc.has_header_symbol('sys/dvdio.h', 'struct dvd_struct',
     cdata.set('DVD_STRUCT_IN_SYS_DVDIO_H', 1)
     cdata.set('HAVE_BSD_DVD_STRUCT', 1)
 else
-    warning('No DVD ioctls found for this system. libdvdcss will probably fail to build.')
+    cdata.set('DVDCSS_NO_IOCTLS', 1)
+    warning('No DVD ioctls found for this system. Title keys will be cracked rather than read from the drive.')
 endif
 
 posix_mkdir = ''

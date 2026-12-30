@@ -320,6 +320,7 @@ static int set_cache_directory( dvdcss_t dvdcss )
         sizeof(CACHE_TAG_NAME) > PATH_MAX )
     {
         print_error( dvdcss, "cache directory name is too long" );
+        dvdcss->psz_cachefile[0] = '\0';
         return -1;
     }
     return 0;

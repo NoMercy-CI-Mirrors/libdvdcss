@@ -1,5 +1,5 @@
 project('libdvdcss', 'c',
-    version: '1.6.0',
+    version: '1.6.1',
     meson_version: '>= 0.60.0',
     default_options: ['buildtype=debugoptimized',
                       'c_std=c17',

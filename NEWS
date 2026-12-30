@@ -1,3 +1,14 @@
+Changes between 1.6.0 and 1.6.1:
+--------------------------------
+
+  * Fix reading CPXM discs when no decryption is set up
+  * Fix the invalidation of the authentication grant ID on Linux
+  * Fix the position after a partial read of a stream
+  * Add CPRM ioctls support on OpenBSD
+  * Fix building on systems without DVD ioctls, like iOS and tvOS
+  * Fix static linking on Windows
+
+
 Changes between 1.5.0 and 1.6.0:
 --------------------------------
 

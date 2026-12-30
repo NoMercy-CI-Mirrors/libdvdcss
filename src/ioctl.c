@@ -1166,7 +1166,7 @@ int ioctl_ReadCPRMMediaId(int i_fd,int *p_agid, uint8_t *p_data_buffer)
     sr.datalen = sizeof( p_buffer );
     OpenBSDInitSCSIREQ( &sr, GPCMD_READ_DVD_STRUCTURE );
 
-    sr.cmd[ 6 ]  = CPRM_STRUCT_MEDIA_ID;
+    sr.cmd[ 7 ]  = CPRM_STRUCT_MEDIA_ID;
     sr.cmd[ 10 ] = *p_agid << 6;
 
     i_ret = ioctl( i_fd, SCIOCCOMMAND, &sr );
@@ -1344,7 +1344,7 @@ int ioctl_ReadCPRMMKBPack(int i_fd, int *p_agid, int mkb_pack, uint8_t *p_mkb_pa
     sr.cmd[ 3 ]  = (uint8_t)( ( mkb_pack >> 16 ) & 0xff );
     sr.cmd[ 4 ]  = (uint8_t)( ( mkb_pack >>  8 ) & 0xff );
     sr.cmd[ 5 ]  = (uint8_t)(   mkb_pack         & 0xff );
-    sr.cmd[ 6 ]  = CPRM_STRUCT_MKB;
+    sr.cmd[ 7 ]  = CPRM_STRUCT_MKB;
     sr.cmd[ 10 ] = *p_agid << 6;
 
     i_ret = ioctl( i_fd, SCIOCCOMMAND, &sr );
